@@ -1,0 +1,29 @@
+/* Plan: the page is a sunset over ridgelines that slowly goes to night. A small dark panel holds the words.
+   One visual world, single theme by choice. Home, writing, posts and cv are views of the same page, routed on the hash. */
+:root{--panel:rgba(9,11,26,.64);--ink:#efe9dc;--dim:#b9b3a8;--glow:#f7b47c;--line:rgba(255,255,255,.14);
+  --serif:"Gentium Book Plus","Iowan Old Style",Palatino,Georgia,serif;color-scheme:dark}
+html{-webkit-text-size-adjust:100%;min-height:100%;background:#27306b linear-gradient(#27306b,#a0527f 55%,#f58a4b) fixed}
+body{margin:0;min-height:100%;color:var(--ink);font:17px/1.6 var(--serif);background:transparent}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;touch-action:pan-y;cursor:pointer}
+main{position:relative;z-index:2;pointer-events:none;padding:12vh 16px 56px 6vw}
+.panel{pointer-events:auto;max-width:25rem;background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:22px 26px 20px;
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+.panel.wide{max-width:35rem}
+h1{font-size:1.55em;font-weight:700;line-height:1.2;margin:0 0 12px;text-wrap:balance}
+h2{font-size:1em;font-weight:400;font-style:italic;color:var(--dim);margin:22px 0 6px}
+p{margin:0 0 12px}
+a{color:inherit;text-decoration-color:var(--glow);text-underline-offset:3px;text-decoration-thickness:1.5px}
+a:hover{color:var(--glow)}
+a:focus-visible{outline:1px solid var(--glow);outline-offset:3px}
+.links{display:flex;flex-wrap:wrap;gap:4px 22px;margin:16px 0 0}
+.mail{overflow-wrap:anywhere}
+.back{font-size:.9em;margin:0 0 12px}.back a{color:var(--dim)}
+.sub{color:var(--dim);font-style:italic;margin:-6px 0 14px}
+.posts,.rows{list-style:none;margin:0 0 12px;padding:0}
+.posts li{margin:0 0 6px}.posts span{color:var(--dim)}
+.rows li{display:grid;grid-template-columns:5.6em 1fr;gap:0 12px;margin:0 0 5px}
+.rows .y{color:var(--dim);font-variant-numeric:tabular-nums}
+.note{position:fixed;z-index:1;right:14px;bottom:10px;margin:0;font-size:13px;font-style:italic;color:rgba(255,255,255,.8);
+  text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none;max-width:70vw;text-align:right}
+@media (max-width:640px){main{padding:44vh 14px 64px}main.inner{padding-top:26vh}.panel,.panel.wide{max-width:none}.rows li{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
